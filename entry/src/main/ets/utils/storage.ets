@@ -16,9 +16,11 @@ function getStorage(key: string): preferences.ValueType | undefined {
 }
 
 // 添加 或 修改 本地存储数据
-function saveStorage(key: string, value: preferences.ValueType) {
+function saveStorage(key: string, value: preferences.ValueType): void {
   dataPreferences.putSync(key, value);
-  dataPreferences.flushSync();
+  dataPreferences.flush().catch((error: Error) => {
+    console.error("首选项写入磁盘失败", error.message);
+  });
 }
 
 // 删除单个本地存储数据
